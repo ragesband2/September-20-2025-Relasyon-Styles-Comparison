@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relasyon Styles Comparison</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            min-height: 100vh;
+            padding: 20px;
+            color: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 40px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        th {
+            background-color: rgba(255,255,255,0.2);
+            font-weight: bold;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background-color: rgba(255,255,255,0.05);
+            cursor: pointer;
+        }
+
+        .content-area {
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 25px;
+            min-height: 300px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .content-item {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        .content-item.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .image-gallery {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .image-item {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+            filter: saturate(1);
+        }
+
+        .image-item:hover {
+            transform: scale(1.05);
+            filter: saturate(1.5) hue-rotate(45deg);
+        }
+
+        .voice-controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #ff6b6b, #ffa500);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .glow-effect {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(255,215,0,0.5); }
+            to { box-shadow: 0 0 20px rgba(255,215,0,0.8), 0 0 30px rgba(255,215,0,0.3); }
+        }
+
+        .summary-text {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            table {
+                font-size: 14px;
+            }
+            
+            .image-item {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Relasyon Styles Comparison</h1>
+        
+        <div class="table-container">
+            <table id="comparisonTable">
+                <thead>
+                    <tr>
+                        <th>Pamantayan</th>
+                        <th>Monogamy Era</th>
+                        <th>Bigamy Era</th>
+                        <th>Open Relationship</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr data-content="monogamy">
+                        <td>Emosyonal na Pagdurusa</td>
+                        <td>Masakit at nakakapagod</td>
+                        <td>Nakakainis at nakakapagod</td>
+                        <td>Kahit na may pagkakaibigan, mas ligtas</td>
+                    </tr>
+                    <tr data-content="bigamy">
+                        <td>Kompatibilidad</td>
+                        <td>Hindi kompatible, walang forever</td>
+                        <td>Hindi kompatible, walang forever</td>
+                        <td>Ligtas at libreng pagpili</td>
+                    </tr>
+                    <tr data-content="open">
+                        <td>Terminolohiya</td>
+                        <td>"Break-up", "Friendzone"</td>
+                        <td>"Third Wheel", "Ex"</td>
+                        <td>"Libreng pagpili", "Walang hanggan"</td>
+                    </tr>
+                    <tr data-content="loyalty">
+                        <td>Katapatan</td>
+                        <td>Masakit na paulit-ulit</td>
+                        <td>Masakit na paulit-ulit</td>
+                        <td>Ligtas at walang sabit</td>
+                    </tr>
+                    <tr data-content="future">
+                        <td>Mga Oportunidad</td>
+                        <td>Ilang eks na nagbabago</td>
+                        <td>Ilang eks na nagbabago</td>
+                        <td>Maraming pagpipilian, masaya</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="content-area" id="contentArea">
+            <!-- Content will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        // Content Data
+        const contentData = {
+            monogamy: {
+                title: "Monogamy Era",
+                summary: `Sa monogamy era, ang relasyon ay limitado sa isang tao lamang. Karaniwang mayroong matinding emosyonal na pagdurusa at hindi kompatible na personalidad. Minsan, ang paghihintay ay walang saysay dahil walang forever sa relasyon.`,
+                images: [
+                    "https://picsum.photos/seed/monogamy1/150/150.jpg",
+                    "https://picsum.photos/seed/monogamy2/150/150.jpg"
+                ],
+                audioText: "Monogamy era... Emosyonal na pagdurusa... Hindi kompatible..."
+            },
+            bigamy: {
+                title: "Bigamy Era",
+                summary: `Sa bigamy era, mayroong mas malaking problema tulad ng third wheel at mga ex na nagbabalik. Ang terminolohiya ay palaging nakakainis at ang pagkakaroon ng boundary ay mahirap.",
+                images: [
+                    "https://picsum.photos/seed/bigamy1/150/150.jpg",
+                    "https://picsum.photos/seed/bigamy2/150/150.jpg"
+                ],
+                audioText: "Bigamy era... Third wheel... Mga ex na nagbabalik..."
+            },
+            open: {
+                title: "Open Relationship",
+                summary: `Sa open relationship, ang lahat ay libreng pagpili. Walang sabit at walang hanggan. Ang katapatan at tiwala ay mahalaga, at ang bawat tao ay may opsyon na pumili ng kanilang sariling path.`,
+                images: [
+                    "https://picsum.photos/seed/open1/150/150.jpg",
+                    "https://picsum.photos/seed/open2/150/150.jpg"
+                ],
+                audioText: "Open relationship... Libreng pagpili... Katapatan at tiwala..."
+            },
+            loyalty: {
+                title: "Katapatan at Tiwala",
+                summary: `Ang tunay na nagmamahal ay hindi napapagot. Sa open relationship, ang bawat tao ay may opsyon na pumili at ang boundary ay malinaw. Walang paulit-ulit na pagdurusa.`,
+                images: [
+                    "https://picsum.photos/seed/loyalty1/150/150.jpg",
+                    "https://picsum.photos/seed/loyalty2/150/150.jpg"
+                ],
+                audioText: "Katapatan at tiwala... Hindi napapagot... Malinaw na boundary..."
+            },
+            future: {
+                title: "Mga Oportunidad sa Hinaharap",
+                summary: `Sa open relationship, mayroong maraming pagpipilian. Ang mga eks na nagbabago ay hindi na problema dahil ang bawat tao ay may opsyon na pumili ng kanilang sariling path.`,
+                images: [
+                    "https://picsum.photos/seed/future1/150/150.jpg",
+                    "https://picsum.photos/seed/future2/150/150.jpg"
+                ],
+                audioText: "Mga oportunidad... Libreng pagpili... Walang eks na nagbabago..."
+            }
+        };
+
+        // Audio Synthesis Setup
+        let utterance = null;
+
+        function speak(text) {
+            if ('speechSynthesis' in window) {
+                if (utterance) {
+                    speechSynthesis.cancel();
+                }
+                
+                utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'tl-PH';
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                
+                speechSynthesis.speak(utterance);
+            }
+        }
+
+        function stopSpeaking() {
+            if (utterance && 'speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                utterance = null;
+            }
+        }
+
+        // Table Interaction
+        document.getElementById('comparisonTable').addEventListener('click', function(e) {
+            const row = e.target.closest('tr');
+            if (!row || !row.dataset.content) return;
+
+            const contentType = row.dataset.content;
+            loadContent(contentType);
+        });
+
+        function loadContent(type) {
+            const data = contentData[type];
+            const contentArea = document.getElementById('contentArea');
+            
+            // Clear previous content
+            contentArea.innerHTML = '';
+            contentArea.classList.remove('glow-effect');
+            
+            // Add new content
+            const contentDiv = document.createElement('div');
+            contentDiv.className = 'content-item active';
+            
+            contentDiv.innerHTML = `
+                <h2>${data.title}</h2>
+                <div class="summary-text">${data.summary}</div>
+                <div class="image-gallery">
+                    ${data.images.map(img => `<img src="${img}" alt="Related image" class="image-item">`).join('')}
+                </div>
+                <div class="voice-controls">
+                    <button onclick="speak('${data.audioText}')">Tinigin</button>
+                    <button onclick="stopSpeaking()">Itigil</button>
+                </div>
+            `;
+            
+            contentArea.appendChild(contentDiv);
+            
+            // Apply glow effect after a short delay
+            setTimeout(() => {
+                contentArea.classList.add('glow-effect');
+            }, 500);
+
+            // Start speaking automatically
+            setTimeout(() => {
+                speak(data.audioText);
+            }, 1000);
+        }
+
+        // Initialize with default content
+        loadContent('monogamy');
+    </script>
+</body>
+</html>
